@@ -47,5 +47,13 @@ export const HeroBrandLink = styled.div`
 
   & a {
     color: var(--base-100);
+
+    &:hover {
+      color: var(--highlight);
+      background: var(--highlight-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
   }
 `;

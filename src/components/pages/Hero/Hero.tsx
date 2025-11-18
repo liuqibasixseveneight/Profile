@@ -25,10 +25,10 @@ export const Hero = forwardRef<
       </HeroImage>
 
       <HeroContent ref={heroContentRef}>
-        <HeroBrandName>[ J-LYTN ]</HeroBrandName>
+        {/* <HeroBrandName>[ J-LYTN ]</HeroBrandName>
         <HeroBrandLink>
           <a href='/'>Get in touch</a>
-        </HeroBrandLink>
+        </HeroBrandLink> */}
       </HeroContent>
     </HeroWrapper>
   );

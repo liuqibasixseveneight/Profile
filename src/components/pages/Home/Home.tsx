@@ -7,29 +7,9 @@ import Lenis from 'lenis';
 import type { HomeProps } from './types';
 import { HomeWrapper } from './Home.styles';
 import { Hero, Preloader } from '../index';
+import { splitTextIntoLines } from '../../../animations';
 
 gsap.registerPlugin(SplitText);
-
-type SplitMask = 'lines' | 'words' | 'chars';
-
-interface SplitOptions {
-  type?: SplitMask | SplitMask[];
-  mask?: SplitMask;
-  linesClass?: string;
-}
-
-const splitTextIntoLines = (
-  selector: string | Element | Element[] | NodeListOf<Element>,
-  options: SplitOptions = {}
-) => {
-  const defaults = {
-    type: (options.type ?? 'lines') as string,
-    mask: options.mask ?? 'lines',
-    linesClass: options.linesClass ?? 'line',
-  };
-
-  return SplitText.create(selector, defaults);
-};
 
 export const Home = ({ navRef }: HomeProps) => {
   const preloaderRef = useRef<HTMLDivElement>(null);
@@ -86,8 +66,7 @@ export const Home = ({ navRef }: HomeProps) => {
             const jump = Math.floor(Math.random() * 25) + 5;
             currentValue = Math.min(currentValue + jump, target, 100);
 
-            element.textContent =
-              currentValue.toString().padStart(2, '0') + '%';
+            element.textContent = currentValue.toString() + '%';
             setTimeout(updateCounter, updateInterval + Math.random() * 100);
           } else {
             element.textContent = '100%';
