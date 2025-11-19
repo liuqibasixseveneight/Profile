@@ -54,6 +54,7 @@ Full page components. Each page has its own directory with:
 - `index.ts` - Barrel export
 
 **Current pages:**
+
 - `About/` - About page component
 - `Home/` - Home page component
 - `index.ts` - Barrel export for all pages
@@ -106,6 +107,79 @@ Static assets like images, icons, etc.
 2. **Style files**: `[ComponentName].styles.ts` or `[ComponentName].style.ts`
 3. **Type files**: `types.ts` (within component directory)
 4. **Barrel exports**: `index.ts` (in each directory)
+
+## TypeScript Conventions
+
+### Type Definitions
+
+- **Always use `type` instead of `interface`** for type definitions
+- Use `type` for all object shapes, unions, intersections, and type aliases
+- Example:
+
+  ```typescript
+  // Good
+  type UserProps = {
+    name: string;
+    age: number;
+  };
+
+  // Bad
+  interface UserProps {
+    name: string;
+    age: number;
+  }
+  ```
+
+### React Imports
+
+- **Never use `React.` prefix** - always import types and utilities directly from 'react'
+- Use direct imports: `import { type FC, type RefObject, type ReactNode } from 'react'`
+- Examples:
+
+  ```typescript
+  // Good
+  import { type FC, type RefObject, type ReactNode } from 'react';
+
+  export const Component: FC<Props> = ({ prop }) => {
+    return <div>{prop}</div>;
+  };
+
+  type Props = {
+    children: ReactNode;
+    ref?: RefObject<HTMLElement>;
+  };
+
+  // Bad
+  import React from 'react';
+
+  export const Component: React.FC<Props> = ({ prop }) => {
+    return <div>{prop}</div>;
+  };
+
+  type Props = {
+    children: React.ReactNode;
+    ref?: React.RefObject<HTMLElement>;
+  };
+  ```
+
+### Import Organization
+
+- **Always add a line break between package imports and relative imports**
+- Package imports (from 'react', 'gsap', etc.) should be separated from relative imports (from './', '../', etc.)
+- Example:
+
+  ```typescript
+  // Good
+  import { useEffect } from 'react';
+  import gsap from 'gsap';
+
+  import MyComponent from './MyComponent';
+  import { SomeType } from './types';
+
+  // Bad
+  import { useEffect } from 'react';
+  import MyComponent from './MyComponent';
+  ```
 
 ## Key Technologies
 

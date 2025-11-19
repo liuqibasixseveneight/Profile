@@ -1,4 +1,6 @@
 import { forwardRef } from 'react';
+import type { RefObject } from 'react';
+
 import {
   PreloaderCopy,
   PreloaderCopyCol,
@@ -11,9 +13,9 @@ import type { PreloaderProps } from './types';
 export const Preloader = forwardRef<
   HTMLDivElement,
   PreloaderProps & {
-    preloaderCopyRef?: React.RefObject<HTMLDivElement | null>;
-    preloaderCounterRef?: React.RefObject<HTMLDivElement | null>;
-    preloaderRevealerRef?: React.RefObject<HTMLDivElement | null>;
+    preloaderCopyRef?: RefObject<HTMLDivElement | null>;
+    preloaderCounterRef?: RefObject<HTMLDivElement | null>;
+    preloaderRevealerRef?: RefObject<HTMLDivElement | null>;
   }
 >(({ preloaderCopyRef, preloaderCounterRef, preloaderRevealerRef }, ref) => {
   return (

@@ -39,6 +39,7 @@ export const HeaderNavbarLogo = styled.div`
 `;
 
 export const HeaderNavbarLinks = styled.div`
+  align-items: center;
   display: flex;
   flex: 2;
   gap: 0.5rem;

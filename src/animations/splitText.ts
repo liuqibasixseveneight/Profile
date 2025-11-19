@@ -2,11 +2,11 @@ import { SplitText } from 'gsap/SplitText';
 
 type SplitMask = 'lines' | 'words' | 'chars';
 
-interface SplitOptions {
+type SplitOptions = {
   type?: SplitMask | SplitMask[];
   mask?: SplitMask;
   linesClass?: string;
-}
+};
 
 export const splitTextIntoLines = (
   selector: string | Element | Element[] | NodeListOf<Element>,
@@ -20,6 +20,3 @@ export const splitTextIntoLines = (
 
   return SplitText.create(selector, defaults);
 };
-
-
-
