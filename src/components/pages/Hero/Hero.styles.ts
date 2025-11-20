@@ -9,20 +9,20 @@ export const HeroWrapper = styled.section`
 `;
 
 export const HeroImage = styled.div`
-  height: 100%;
-  left: 0;
   position: absolute;
   top: 0;
+  left: 0;
+  height: 100%;
   width: 100%;
   will-change: transform;
 `;
 
 export const HeroContent = styled.div`
-  bottom: 5rem;
   display: flex;
   flex-direction: column;
-  left: 50%;
   position: absolute;
+  bottom: 5rem;
+  left: 50%;
   transform: translateX(-50%);
   will-change: transform;
 `;

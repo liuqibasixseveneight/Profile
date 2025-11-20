@@ -3,19 +3,19 @@ import styled from 'styled-components';
 export const AboutWrapper = styled.div`
   align-items: center;
   display: flex;
-  height: 100vh;
-  min-height: 100vh;
   justify-content: center;
   position: relative;
+  height: 100vh;
+  min-height: 100vh;
   width: 100%;
 `;
 
 export const AboutImage = styled.img`
-  height: 100%;
-  min-height: 100vh;
-  left: 0;
   position: absolute;
   top: 0;
+  left: 0;
+  height: 100%;
+  min-height: 100vh;
   width: 100%;
 `;
 

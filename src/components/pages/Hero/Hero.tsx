@@ -2,7 +2,7 @@ import { forwardRef } from 'react';
 import type { RefObject } from 'react';
 
 import type { HeroProps } from './types';
-import { HeroBrand } from './components';
+import { HeroBrand, HeroTitle } from './components';
 import { HeroContent, HeroImage, HeroWrapper } from './Hero.styles';
 
 export const Hero = forwardRef<
@@ -17,6 +17,8 @@ export const Hero = forwardRef<
       <HeroImage ref={heroImageRef}>
         <img src='/images/hero-splash.jpg' alt='Hero image' />
       </HeroImage>
+
+      <HeroTitle />
 
       <HeroContent ref={heroContentRef}>
         <HeroBrand />

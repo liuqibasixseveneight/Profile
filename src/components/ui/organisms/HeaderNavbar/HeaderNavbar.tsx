@@ -14,18 +14,20 @@ export const HeaderNavbar = forwardRef<HTMLElement, HeaderNavbarProps>(
     return (
       <HeaderNavbarWrapper ref={ref}>
         <HeaderNavbarLogo>
-          <AnimatedNavLink href='/'>J-LYTN</AnimatedNavLink>
+          <AnimatedNavLink to='/' variant='logo'>
+            J-LYTN
+          </AnimatedNavLink>
         </HeaderNavbarLogo>
 
         <HeaderNavbarLinks>
-          <AnimatedNavLink href='/'>Home</AnimatedNavLink>
-          <AnimatedNavLink href='/'>About</AnimatedNavLink>
-          <AnimatedNavLink href='/'>Projects</AnimatedNavLink>
-          <AnimatedNavLink href='/'>Contact</AnimatedNavLink>
+          <AnimatedNavLink to='/'>Home</AnimatedNavLink>
+          <AnimatedNavLink to='/'>About</AnimatedNavLink>
+          <AnimatedNavLink to='/'>Projects</AnimatedNavLink>
+          <AnimatedNavLink to='/'>Contact</AnimatedNavLink>
         </HeaderNavbarLinks>
 
         <HeaderNavbarCta>
-          <AnimatedNavLink href='/'>Get in touch</AnimatedNavLink>
+          <AnimatedNavLink to='/'>Get in touch</AnimatedNavLink>
         </HeaderNavbarCta>
       </HeaderNavbarWrapper>
     );

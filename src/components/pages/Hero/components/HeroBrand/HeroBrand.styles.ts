@@ -44,17 +44,16 @@ export const HeroBrandLinkText = styled.span`
   transition: none;
   white-space: nowrap;
   will-change: transform;
-  -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
 
   &:first-child {
     position: relative;
   }
 
   &:nth-child(2) {
-    left: 50%;
     position: absolute;
+    left: 50%;
     top: 100%;
   }
 `;
-

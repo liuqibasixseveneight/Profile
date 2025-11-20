@@ -1,7 +1,10 @@
-import type { AnchorHTMLAttributes, ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import type { NavLinkProps } from 'react-router-dom';
 
-export type AnimatedNavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
-  href: string;
+export type AnimatedNavLinkVariant = 'default' | 'logo' | 'cta';
+
+export type AnimatedNavLinkProps = Omit<NavLinkProps, 'children'> & {
   children: ReactNode;
+  variant?: AnimatedNavLinkVariant;
 };
 

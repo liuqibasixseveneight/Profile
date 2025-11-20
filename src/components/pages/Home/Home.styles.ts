@@ -10,23 +10,23 @@ export const HomeWrapper = styled.div`
 `;
 
 export const HomeImage = styled.img`
-  height: 100%;
-  min-height: 100vh;
-  left: 0;
   position: absolute;
   top: 0;
+  left: 0;
+  height: 100%;
+  min-height: 100vh;
   width: 100%;
 `;
 
 export const HomeTitleWrapper = styled.div`
   align-items: center;
   display: flex;
-  height: 50%;
   justify-content: center;
   margin: 0 auto;
   padding: 4rem;
   pointer-events: none;
   position: relative;
+  height: 50%;
   width: 80%;
   z-index: 1;
 `;

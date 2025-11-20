@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Route, Routes } from 'react-router-dom';
 
 import { AppWrapper } from './App.styles';
 import { Home } from './components/pages/Home';
@@ -10,7 +11,9 @@ export const App = () => {
   return (
     <AppWrapper>
       <HeaderNavbar ref={navRef} />
-      <Home navRef={navRef} />
+      <Routes>
+        <Route path='/' element={<Home navRef={navRef} />} />
+      </Routes>
     </AppWrapper>
   );
 };

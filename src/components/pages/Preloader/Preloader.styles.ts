@@ -2,19 +2,19 @@ import styled from 'styled-components';
 
 export const PreloaderWrapper = styled.div`
   align-items: center;
-  background-color: var(--base-400);
-  color: #fff;
   clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  color: #fff;
   display: flex;
-  height: 100svh;
-  left: 0;
   overflow: hidden;
   padding: 2rem;
   position: fixed;
   top: 0;
+  left: 0;
+  height: 100svh;
   width: 100%;
   will-change: clip-path;
   z-index: 2;
+  background-color: var(--base-400);
 
   @media (max-width: 1000px) {
     flex-direction: column;
@@ -23,16 +23,16 @@ export const PreloaderWrapper = styled.div`
 
 export const PreloaderRevealer = styled.div`
   aspect-ratio: 1;
-  background-color: var(--base-200);
-  background-blend-mode: lighten, screen, screen, screen, screen, screen, screen,
-    screen, screen;
-  left: 50%;
   position: absolute;
   top: 50%;
+  left: 50%;
   transform: translate(-50%, -50%) scale(0);
   width: 100%;
   will-change: transform;
   z-index: 2;
+  background-color: var(--base-200);
+  background-blend-mode: lighten, screen, screen, screen, screen, screen, screen,
+    screen, screen;
 
   @media (max-width: 1000px) {
     width: 300%;

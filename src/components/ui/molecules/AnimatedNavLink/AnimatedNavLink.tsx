@@ -6,11 +6,13 @@ import type { AnimatedNavLinkProps } from './types';
 import {
   AnimatedLinkWrapper,
   AnimatedLinkText,
+  Underline,
 } from './AnimatedNavLink.styles';
 
 export const AnimatedNavLink = ({
-  href,
+  to,
   children,
+  variant = 'default',
   ...props
 }: AnimatedNavLinkProps) => {
   const wrapperRef = useRef<HTMLAnchorElement>(null);
@@ -31,11 +33,12 @@ export const AnimatedNavLink = ({
   );
 
   return (
-    <AnimatedLinkWrapper ref={wrapperRef} href={href} {...props}>
+    <AnimatedLinkWrapper ref={wrapperRef} to={to} $variant={variant} {...props}>
       <AnimatedLinkText ref={text1Ref}>{children}</AnimatedLinkText>
       <AnimatedLinkText ref={text2Ref} aria-hidden='true'>
         {children}
       </AnimatedLinkText>
+      <Underline aria-hidden='true' />
     </AnimatedLinkWrapper>
   );
 };
