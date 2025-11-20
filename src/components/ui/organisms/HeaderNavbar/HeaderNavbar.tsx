@@ -1,11 +1,11 @@
 import { forwardRef } from 'react';
 
 import type { HeaderNavbarProps } from './types';
+import { Logo } from '../../atoms';
 import { AnimatedNavLink } from '../../molecules';
 import {
   HeaderNavbarCta,
   HeaderNavbarLinks,
-  HeaderNavbarLogo,
   HeaderNavbarWrapper,
 } from './HeaderNavbar.style';
 
@@ -13,11 +13,7 @@ export const HeaderNavbar = forwardRef<HTMLElement, HeaderNavbarProps>(
   ({}, ref) => {
     return (
       <HeaderNavbarWrapper ref={ref}>
-        <HeaderNavbarLogo>
-          <AnimatedNavLink to='/' variant='logo'>
-            J-LYTN
-          </AnimatedNavLink>
-        </HeaderNavbarLogo>
+        <Logo />
 
         <HeaderNavbarLinks>
           <AnimatedNavLink to='/'>Home</AnimatedNavLink>

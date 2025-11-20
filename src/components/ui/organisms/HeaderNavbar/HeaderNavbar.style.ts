@@ -12,11 +12,6 @@ export const HeaderNavbarWrapper = styled.nav`
   z-index: 1;
 `;
 
-export const HeaderNavbarLogo = styled.div`
-  display: flex;
-  flex: 1;
-`;
-
 export const HeaderNavbarLinks = styled.div`
   align-items: center;
   display: flex;
