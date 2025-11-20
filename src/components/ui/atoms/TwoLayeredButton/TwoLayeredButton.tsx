@@ -39,7 +39,9 @@ export const TwoLayeredButton = ({
       <TwoLayeredButtonBrandName>{brandName}</TwoLayeredButtonBrandName>
       <TwoLayeredButtonLinkContainer>
         <TwoLayeredButtonLink ref={linkRef} href={href} {...anchorProps}>
-          <TwoLayeredButtonText ref={text1Ref}>{buttonText}</TwoLayeredButtonText>
+          <TwoLayeredButtonText ref={text1Ref}>
+            {buttonText}
+          </TwoLayeredButtonText>
           <TwoLayeredButtonText ref={text2Ref} aria-hidden='true'>
             {buttonText}
           </TwoLayeredButtonText>
@@ -48,4 +50,3 @@ export const TwoLayeredButton = ({
     </TwoLayeredButtonWrapper>
   );
 };
-
