@@ -1,8 +1,10 @@
 import { forwardRef } from 'react';
 import type { RefObject } from 'react';
 
+import { TwoLayeredButton } from '../../ui/atoms';
+
 import type { HeroProps } from './types';
-import { HeroBrand, HeroTitle } from './components';
+import { HeroTitle } from './components';
 import { HeroContent, HeroImage, HeroWrapper } from './Hero.styles';
 
 export const Hero = forwardRef<
@@ -21,7 +23,7 @@ export const Hero = forwardRef<
       <HeroTitle />
 
       <HeroContent ref={heroContentRef}>
-        <HeroBrand />
+        <TwoLayeredButton href='/' />
       </HeroContent>
     </HeroWrapper>
   );
