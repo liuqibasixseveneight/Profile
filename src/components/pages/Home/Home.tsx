@@ -1,8 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { SplitText } from 'gsap/SplitText';
-import Lenis from 'lenis';
 
 import type { HomeProps } from './types';
 import { HomeWrapper } from './Home.styles';
@@ -140,24 +139,6 @@ export const Home = ({ navRef }: HomeProps) => {
         '<'
       );
   }, [navRef]);
-
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    });
-
-    const animate = (time: number) => {
-      lenis.raf(time);
-      requestAnimationFrame(animate);
-    };
-
-    requestAnimationFrame(animate);
-
-    return () => {
-      lenis.destroy();
-    };
-  }, []);
 
   return (
     <HomeWrapper>
