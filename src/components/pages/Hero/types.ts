@@ -1,1 +1,1 @@
-export type HeroProps = {};
+export type HeroProps = Record<string, never>;

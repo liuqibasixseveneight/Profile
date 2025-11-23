@@ -1,26 +1,21 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import { Route, Routes } from 'react-router-dom';
-import Lenis from 'lenis';
+import { useEffect } from 'react';
 
 import { AppWrapper } from './App.styles';
-import { Home } from './components/pages';
 import { HeaderNavbar } from './components/ui';
+import { createLenis } from './utils/lenis';
+import { registerGSAPPlugins } from './utils/gsap';
+
+const Home = lazy(() => import('./components/pages/Home').then((m) => ({ default: m.Home })));
+
+registerGSAPPlugins();
 
 export const App = () => {
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    });
-
-    const animate = (time: number) => {
-      lenis.raf(time);
-      requestAnimationFrame(animate);
-    };
-
-    requestAnimationFrame(animate);
+    const lenis = createLenis();
 
     return () => {
       lenis.destroy();
@@ -30,9 +25,11 @@ export const App = () => {
   return (
     <AppWrapper>
       <HeaderNavbar ref={navRef} />
-      <Routes>
-        <Route path='/' element={<Home navRef={navRef} />} />
-      </Routes>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path='/' element={<Home navRef={navRef} />} />
+        </Routes>
+      </Suspense>
     </AppWrapper>
   );
 };

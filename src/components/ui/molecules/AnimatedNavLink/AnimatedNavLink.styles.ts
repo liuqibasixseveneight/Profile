@@ -43,8 +43,8 @@ export const AnimatedLinkText = styled.span`
   }
 
   &:nth-child(2) {
-    position: absolute;
     left: 50%;
+    position: absolute;
     top: 100%;
   }
 `;

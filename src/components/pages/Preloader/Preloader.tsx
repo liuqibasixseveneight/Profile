@@ -8,16 +8,15 @@ import {
   PreloaderRevealer,
   PreloaderWrapper,
 } from './Preloader.styles';
-import type { PreloaderProps } from './types';
 
-export const Preloader = forwardRef<
-  HTMLDivElement,
-  PreloaderProps & {
-    preloaderCopyRef?: RefObject<HTMLDivElement | null>;
-    preloaderCounterRef?: RefObject<HTMLDivElement | null>;
-    preloaderRevealerRef?: RefObject<HTMLDivElement | null>;
-  }
->(({ preloaderCopyRef, preloaderCounterRef, preloaderRevealerRef }, ref) => {
+type PreloaderComponentProps = {
+  preloaderCopyRef?: RefObject<HTMLDivElement | null>;
+  preloaderCounterRef?: RefObject<HTMLDivElement | null>;
+  preloaderRevealerRef?: RefObject<HTMLDivElement | null>;
+};
+
+export const Preloader = forwardRef<HTMLDivElement, PreloaderComponentProps>(
+  ({ preloaderCopyRef, preloaderCounterRef, preloaderRevealerRef }, ref) => {
   return (
     <PreloaderWrapper ref={ref}>
       <PreloaderRevealer ref={preloaderRevealerRef} />

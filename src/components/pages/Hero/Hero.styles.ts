@@ -1,29 +1,33 @@
 import styled from 'styled-components';
 
 export const HeroWrapper = styled.section`
-  height: 100svh;
-  overflow: hidden;
   position: relative;
   width: 100%;
-  will-change: transform;
 `;
 
 export const HeroImage = styled.div`
-  position: absolute;
-  top: 0;
+  height: 100svh;
   left: 0;
-  height: 100%;
+  position: fixed;
+  top: 0;
   width: 100%;
   will-change: transform;
+  z-index: -1;
+
+  & img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
 `;
 
 export const HeroContent = styled.div`
+  bottom: 5rem;
   display: flex;
   flex-direction: column;
-  position: absolute;
-  bottom: 5rem;
   left: 50%;
+  position: fixed;
   transform: translateX(-50%);
   will-change: transform;
+  z-index: 1;
 `;
-

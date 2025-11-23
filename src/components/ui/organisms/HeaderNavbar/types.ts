@@ -1,1 +1,1 @@
-export type HeaderNavbarProps = {};
+export type HeaderNavbarProps = Record<string, never>;

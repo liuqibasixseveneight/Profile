@@ -3,13 +3,13 @@ import styled from 'styled-components';
 export const HeaderNavbarWrapper = styled.nav`
   display: flex;
   gap: 2rem;
+  left: 0;
   padding: 2rem;
   position: fixed;
   top: 0;
-  left: 0;
   width: 100%;
   will-change: transform;
-  z-index: 1;
+  z-index: 100;
 `;
 
 export const HeaderNavbarLinks = styled.div`

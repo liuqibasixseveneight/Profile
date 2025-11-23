@@ -1,1 +1,1 @@
-export type PreloaderProps = {};
+export type PreloaderProps = Record<string, never>;

@@ -1,6 +1,5 @@
 import { forwardRef } from 'react';
 
-import type { HeaderNavbarProps } from './types';
 import { Logo } from '../../atoms';
 import { AnimatedNavLink } from '../../molecules';
 import {
@@ -9,8 +8,8 @@ import {
   HeaderNavbarWrapper,
 } from './HeaderNavbar.style';
 
-export const HeaderNavbar = forwardRef<HTMLElement, HeaderNavbarProps>(
-  ({}, ref) => {
+export const HeaderNavbar = forwardRef<HTMLElement>(
+  (_props, ref) => {
     return (
       <HeaderNavbarWrapper ref={ref}>
         <Logo />
