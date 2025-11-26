@@ -1,28 +1,25 @@
 import { useMemo, useRef } from 'react';
 
 import type { HomeProps } from './types';
-import {
-  HomeWrapper,
-  ScrollbarTrack,
-  ScrollbarThumb,
-  ScrollbarIncrement,
-  ScrollbarMarker,
-  ScrollbarMarkerDot,
-} from './Home.styles';
-import { About, Hero, Preloader } from '../index';
+import { HomeWrapper } from './Home.styles';
+import { About, Hero, Projects } from '../index';
+import { VerticalProgressScrollbar } from '../../ui/organisms';
 import { useHomeAnimations } from './animations';
 import { usePreloaderStore } from '../../../store';
 
-export const Home = ({ navRef }: HomeProps) => {
-  const preloaderRef = useRef<HTMLDivElement | null>(null);
-  const preloaderCopyRef = useRef<HTMLDivElement | null>(null);
-  const preloaderCounterRef = useRef<HTMLDivElement | null>(null);
-  const preloaderRevealerRef = useRef<HTMLDivElement | null>(null);
+export const Home = ({
+  navRef,
+  preloaderRef,
+  preloaderCopyRef,
+  preloaderCounterRef,
+  preloaderRevealerRef,
+}: HomeProps) => {
   const heroImageRef = useRef<HTMLDivElement | null>(null);
   const heroContentRef = useRef<HTMLDivElement | null>(null);
   const heroWrapperRef = useRef<HTMLElement | null>(null);
   const homeWrapperRef = useRef<HTMLDivElement | null>(null);
   const scrollbarTrackRef = useRef<HTMLDivElement | null>(null);
+  const scrollbarContentRef = useRef<HTMLDivElement | null>(null);
   const scrollbarThumbRef = useRef<HTMLDivElement | null>(null);
   const increment20Ref = useRef<HTMLDivElement | null>(null);
   const increment40Ref = useRef<HTMLDivElement | null>(null);
@@ -33,15 +30,16 @@ export const Home = ({ navRef }: HomeProps) => {
 
   const animationRefs = useMemo(
     () => ({
-      preloaderRef,
-      preloaderCopyRef,
-      preloaderCounterRef,
-      preloaderRevealerRef,
+      preloaderRef: preloaderRef || { current: null },
+      preloaderCopyRef: preloaderCopyRef || { current: null },
+      preloaderCounterRef: preloaderCounterRef || { current: null },
+      preloaderRevealerRef: preloaderRevealerRef || { current: null },
       heroImageRef,
       heroContentRef,
       navRef,
       homeWrapperRef,
       scrollbarTrackRef,
+      scrollbarContentRef,
       scrollbarThumbRef,
       increment20Ref,
       increment40Ref,
@@ -49,31 +47,29 @@ export const Home = ({ navRef }: HomeProps) => {
       increment80Ref,
       scrollbarMarkerRef,
     }),
-    [navRef]
+    [
+      navRef,
+      preloaderRef,
+      preloaderCopyRef,
+      preloaderCounterRef,
+      preloaderRevealerRef,
+    ]
   );
 
   useHomeAnimations(animationRefs);
 
   return (
     <HomeWrapper ref={homeWrapperRef}>
-      {isPreloaderComplete && (
-        <ScrollbarTrack ref={scrollbarTrackRef}>
-          <ScrollbarThumb ref={scrollbarThumbRef} />
-          <ScrollbarMarker ref={scrollbarMarkerRef}>
-            <ScrollbarMarkerDot />
-          </ScrollbarMarker>
-          <ScrollbarIncrement ref={increment20Ref} style={{ top: '20%' }} />
-          <ScrollbarIncrement ref={increment40Ref} style={{ top: '40%' }} />
-          <ScrollbarIncrement ref={increment60Ref} style={{ top: '60%' }} />
-          <ScrollbarIncrement ref={increment80Ref} style={{ top: '80%' }} />
-        </ScrollbarTrack>
-      )}
-
-      <Preloader
-        ref={preloaderRef}
-        preloaderCopyRef={preloaderCopyRef}
-        preloaderCounterRef={preloaderCounterRef}
-        preloaderRevealerRef={preloaderRevealerRef}
+      <VerticalProgressScrollbar
+        isVisible={isPreloaderComplete}
+        scrollbarTrackRef={scrollbarTrackRef}
+        scrollbarContentRef={scrollbarContentRef}
+        scrollbarThumbRef={scrollbarThumbRef}
+        increment20Ref={increment20Ref}
+        increment40Ref={increment40Ref}
+        increment60Ref={increment60Ref}
+        increment80Ref={increment80Ref}
+        scrollbarMarkerRef={scrollbarMarkerRef}
       />
 
       <Hero
@@ -83,6 +79,7 @@ export const Home = ({ navRef }: HomeProps) => {
       />
 
       <About />
+      <Projects />
     </HomeWrapper>
   );
 };

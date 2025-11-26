@@ -17,6 +17,7 @@ type HomeAnimationRefs = {
   navRef?: RefObject<HTMLElement | null>;
   homeWrapperRef: RefObject<HTMLDivElement | null>;
   scrollbarTrackRef: RefObject<HTMLDivElement | null>;
+  scrollbarContentRef: RefObject<HTMLDivElement | null>;
   scrollbarThumbRef: RefObject<HTMLDivElement | null>;
   increment20Ref: RefObject<HTMLDivElement | null>;
   increment40Ref: RefObject<HTMLDivElement | null>;
@@ -68,7 +69,10 @@ export const useHomeAnimations = (refs: HomeAnimationRefs) => {
       y: '35svh',
     });
 
-    const cleanupCounter = animateCounter(counterParagraph, { duration: 3, delay: 1 });
+    const cleanupCounter = animateCounter(counterParagraph, {
+      duration: 3,
+      delay: 1,
+    });
 
     const copyLines = preloaderCopyRef.current.querySelectorAll('.line');
     const counterLines = preloaderCounterRef.current.querySelectorAll('.line');
@@ -146,6 +150,7 @@ export const useHomeAnimations = (refs: HomeAnimationRefs) => {
     const {
       homeWrapperRef,
       scrollbarTrackRef,
+      scrollbarContentRef,
       scrollbarThumbRef,
       increment20Ref,
       increment40Ref,
@@ -158,6 +163,7 @@ export const useHomeAnimations = (refs: HomeAnimationRefs) => {
       !isPreloaderComplete ||
       !homeWrapperRef.current ||
       !scrollbarTrackRef.current ||
+      !scrollbarContentRef.current ||
       !scrollbarThumbRef.current ||
       !increment20Ref.current ||
       !increment40Ref.current ||
@@ -171,6 +177,10 @@ export const useHomeAnimations = (refs: HomeAnimationRefs) => {
     gsap.set(scrollbarTrackRef.current, {
       opacity: 0,
       x: 20,
+    });
+
+    gsap.set(scrollbarContentRef.current, {
+      clipPath: 'inset(100% 0 0 0)',
     });
 
     gsap.set(scrollbarThumbRef.current, {
@@ -209,6 +219,15 @@ export const useHomeAnimations = (refs: HomeAnimationRefs) => {
         duration: 0.6,
         ease: 'power3.out',
       })
+      .to(
+        scrollbarContentRef.current,
+        {
+          clipPath: 'inset(0% 0 0 0)',
+          duration: 0.6,
+          ease: 'power3.out',
+        },
+        '<'
+      )
       .to(
         [
           increment20Ref.current,

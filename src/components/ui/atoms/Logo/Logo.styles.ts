@@ -10,13 +10,12 @@ export const StyledLogoLink = styled(NavLink)`
   align-items: center;
   color: var(--base-100);
   display: flex;
-  font-family: 'Stack Sans Headline', sans-serif;
-  font-size: 2rem;
-  font-weight: 300;
+  font-size: 1rem;
+  font-weight: 500;
   justify-content: center;
-  letter-spacing: 0.5rem;
+  letter-spacing: 0.4rem;
   line-height: 1;
-  padding: 0.2rem 0.5rem;
-  text-align: center;
+  padding: 0.2rem 0;
+  /* text-align: center; */
   text-decoration: none;
 `;

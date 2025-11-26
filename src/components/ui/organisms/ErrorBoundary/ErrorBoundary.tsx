@@ -1,16 +1,11 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { Component, type ErrorInfo } from 'react';
 
-type ErrorBoundaryProps = {
-  children: ReactNode;
-  fallback?: ReactNode;
-};
+import type { ErrorBoundaryProps, ErrorBoundaryState } from './types';
 
-type ErrorBoundaryState = {
-  hasError: boolean;
-  error: Error | null;
-};
-
-export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+export class ErrorBoundary extends Component<
+  ErrorBoundaryProps,
+  ErrorBoundaryState
+> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false, error: null };
@@ -39,4 +34,3 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     return this.props.children;
   }
 }
-

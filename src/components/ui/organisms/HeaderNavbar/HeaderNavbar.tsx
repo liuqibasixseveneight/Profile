@@ -8,23 +8,21 @@ import {
   HeaderNavbarWrapper,
 } from './HeaderNavbar.style';
 
-export const HeaderNavbar = forwardRef<HTMLElement>(
-  (_props, ref) => {
-    return (
-      <HeaderNavbarWrapper ref={ref}>
-        <Logo />
+export const HeaderNavbar = forwardRef<HTMLElement>((_props, ref) => {
+  return (
+    <HeaderNavbarWrapper ref={ref}>
+      <Logo />
 
-        <HeaderNavbarLinks>
-          <AnimatedNavLink to='/'>Home</AnimatedNavLink>
-          <AnimatedNavLink to='/'>About</AnimatedNavLink>
-          <AnimatedNavLink to='/'>Projects</AnimatedNavLink>
-          <AnimatedNavLink to='/'>Contact</AnimatedNavLink>
-        </HeaderNavbarLinks>
+      <HeaderNavbarLinks>
+        <AnimatedNavLink to='/'>Home</AnimatedNavLink>
+        <AnimatedNavLink to='/'>About</AnimatedNavLink>
+        <AnimatedNavLink to='/'>Projects</AnimatedNavLink>
+        <AnimatedNavLink to='/'>Contact</AnimatedNavLink>
+      </HeaderNavbarLinks>
 
-        <HeaderNavbarCta>
-          <AnimatedNavLink to='/'>Get in touch</AnimatedNavLink>
-        </HeaderNavbarCta>
-      </HeaderNavbarWrapper>
-    );
-  }
-);
+      <HeaderNavbarCta>
+        <AnimatedNavLink to='/'>Get in touch</AnimatedNavLink>
+      </HeaderNavbarCta>
+    </HeaderNavbarWrapper>
+  );
+});

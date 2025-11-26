@@ -24,3 +24,6 @@ export const createLenis = (): Lenis => {
   return lenis;
 };
 
+
+
+

@@ -18,6 +18,13 @@ export default defineConfig({
     target: 'esnext',
   },
   optimizeDeps: {
-    include: ['react', 'react-dom', 'react-router-dom', 'gsap', '@gsap/react', 'styled-components'],
+    include: [
+      'react',
+      'react-dom',
+      'react-router-dom',
+      'gsap',
+      '@gsap/react',
+      'styled-components',
+    ],
   },
 });
