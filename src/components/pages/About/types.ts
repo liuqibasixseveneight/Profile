@@ -1,1 +1,1 @@
-export type AboutProps = {};
+export type AboutProps = Record<string, never>;

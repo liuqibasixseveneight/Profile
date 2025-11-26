@@ -1,34 +1,100 @@
-import { forwardRef } from 'react';
-import type { HeroProps } from './types';
-import {
-  HeroBrandLink,
-  HeroBrandName,
-  HeroContent,
-  HeroImage,
-  HeroWrapper,
-} from './Hero.styles';
+import { forwardRef, useRef } from 'react';
+import type { RefObject } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 
-const HOME_IMAGE_SRC =
-  'https://images.unsplash.com/photo-1653398792259-1b31e48c29c4?q=80&w=2232&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D';
+import { TwoLayeredButton } from '../../ui/atoms';
+import { HeroTitle } from './components';
+import { HeroContent, HeroImage, HeroWrapper } from './Hero.styles';
+
+type HeroComponentProps = {
+  heroImageRef?: RefObject<HTMLDivElement | null>;
+  heroContentRef?: RefObject<HTMLDivElement | null>;
+};
 
 export const Hero = forwardRef<
   HTMLElement,
-  HeroProps & {
-    heroImageRef?: React.RefObject<HTMLDivElement | null>;
-    heroContentRef?: React.RefObject<HTMLDivElement | null>;
-  }
+  HeroComponentProps & { ref?: never }
 >(({ heroImageRef, heroContentRef }, ref) => {
+  const heroTitleRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    const heroImage = heroImageRef?.current;
+    let heroWrapper: HTMLElement | null = null;
+    if (ref && typeof ref === 'object' && 'current' in ref) {
+      const refObj = ref as RefObject<HTMLElement | null>;
+      heroWrapper = refObj.current;
+    }
+    const title = heroTitleRef.current;
+
+    if (!heroImage || !heroWrapper) return;
+
+    gsap.set(heroImage, {
+      filter: 'hue-rotate(0deg)',
+      transformOrigin: 'center center',
+    });
+
+    const scrollTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: heroWrapper,
+        start: 'top top',
+        end: '+=500%',
+        scrub: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    const fadeTargets = [title, heroImage].filter(Boolean) as Element[];
+
+    scrollTl
+      .fromTo(
+        heroImage,
+        {
+          filter: 'hue-rotate(0deg) blur(0px)',
+          rotation: 0,
+          scale: 1,
+        },
+        {
+          filter: 'hue-rotate(180deg) blur(100px)',
+          ease: 'none',
+          rotation: 25,
+          scale: 4,
+        }
+      )
+      .to(
+        fadeTargets,
+        {
+          opacity: 0,
+          ease: 'none',
+        },
+        '-=20%'
+      );
+  }, [heroImageRef, ref, heroTitleRef]);
+
   return (
     <HeroWrapper ref={ref}>
+      <div
+        aria-hidden='true'
+        style={{
+          height: '200svh',
+          pointerEvents: 'none',
+          width: '100%',
+        }}
+      />
+
       <HeroImage ref={heroImageRef}>
-        <img src={HOME_IMAGE_SRC} alt='Hero image' />
+        <img
+          src='/images/hero-splash-3.jpg'
+          alt='Hero image'
+          loading='eager'
+          fetchPriority='high'
+        />
       </HeroImage>
 
+      <HeroTitle ref={heroTitleRef} />
+
       <HeroContent ref={heroContentRef}>
-        <HeroBrandName>[ J-LYTN ]</HeroBrandName>
-        <HeroBrandLink>
-          <a href='/'>Get in touch</a>
-        </HeroBrandLink>
+        <TwoLayeredButton href='/' />
       </HeroContent>
     </HeroWrapper>
   );

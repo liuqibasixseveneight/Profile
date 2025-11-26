@@ -1,18 +1,17 @@
 import styled from 'styled-components';
 
 export const HomeWrapper = styled.div`
-  align-items: center;
   display: flex;
-  height: 100%;
-  justify-content: center;
+  flex-direction: column;
+  min-height: 100vh;
   position: relative;
   width: 100%;
 `;
 
 export const HomeImage = styled.img`
   height: 100%;
-  min-height: 100vh;
   left: 0;
+  min-height: 100vh;
   position: absolute;
   top: 0;
   width: 100%;

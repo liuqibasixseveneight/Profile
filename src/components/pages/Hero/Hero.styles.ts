@@ -1,20 +1,24 @@
 import styled from 'styled-components';
 
 export const HeroWrapper = styled.section`
-  height: 100svh;
-  overflow: hidden;
   position: relative;
   width: 100%;
-  will-change: transform;
 `;
 
 export const HeroImage = styled.div`
-  height: 100%;
+  height: 100svh;
   left: 0;
-  position: absolute;
+  position: fixed;
   top: 0;
   width: 100%;
   will-change: transform;
+  z-index: -1;
+
+  & img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
 `;
 
 export const HeroContent = styled.div`
@@ -22,30 +26,8 @@ export const HeroContent = styled.div`
   display: flex;
   flex-direction: column;
   left: 50%;
-  position: absolute;
+  position: fixed;
   transform: translateX(-50%);
   will-change: transform;
-`;
-
-export const HeroBrandName = styled.div`
-  align-items: center;
-  background-color: var(--base-100);
-  display: flex;
-  flex: 1;
-  justify-content: center;
-  padding: 0.75rem 2.5rem;
-  width: 100%;
-`;
-export const HeroBrandLink = styled.div`
-  align-items: center;
-  background-color: var(--base-300);
-  display: flex;
-  flex: 1;
-  justify-content: center;
-  padding: 0.75rem 2.5rem;
-  width: 100%;
-
-  & a {
-    color: var(--base-100);
-  }
+  z-index: 1;
 `;

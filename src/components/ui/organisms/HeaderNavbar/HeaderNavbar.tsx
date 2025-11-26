@@ -1,31 +1,28 @@
 import { forwardRef } from 'react';
-import type { HeaderNavbarProps } from './types';
+
+import { Logo } from '../../atoms';
+import { AnimatedNavLink } from '../../molecules';
 import {
   HeaderNavbarCta,
   HeaderNavbarLinks,
-  HeaderNavbarLogo,
   HeaderNavbarWrapper,
 } from './HeaderNavbar.style';
 
-export const HeaderNavbar = forwardRef<HTMLElement, HeaderNavbarProps>(
-  ({}, ref) => {
-    return (
-      <HeaderNavbarWrapper ref={ref}>
-        <HeaderNavbarLogo>
-          <a href='/'>J-LYTN</a>
-        </HeaderNavbarLogo>
+export const HeaderNavbar = forwardRef<HTMLElement>((_props, ref) => {
+  return (
+    <HeaderNavbarWrapper ref={ref}>
+      <Logo />
 
-        <HeaderNavbarLinks>
-          <a href='/'>Home</a>
-          <a href='/'>About</a>
-          <a href='/'>Projects</a>
-          <a href='/'>Contact</a>
-        </HeaderNavbarLinks>
+      <HeaderNavbarLinks>
+        <AnimatedNavLink to='/'>Home</AnimatedNavLink>
+        <AnimatedNavLink to='/'>About</AnimatedNavLink>
+        <AnimatedNavLink to='/'>Projects</AnimatedNavLink>
+        <AnimatedNavLink to='/'>Contact</AnimatedNavLink>
+      </HeaderNavbarLinks>
 
-        <HeaderNavbarCta>
-          <a href='/'>Get in touch</a>
-        </HeaderNavbarCta>
-      </HeaderNavbarWrapper>
-    );
-  }
-);
+      <HeaderNavbarCta>
+        <AnimatedNavLink to='/'>Get in touch</AnimatedNavLink>
+      </HeaderNavbarCta>
+    </HeaderNavbarWrapper>
+  );
+});

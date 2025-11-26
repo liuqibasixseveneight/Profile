@@ -1,21 +1,31 @@
 import {
-  AboutImage,
+  AboutContainer,
+  AboutContent,
+  AboutParagraph,
   AboutTitle,
-  AboutTitleWrapper,
   AboutWrapper,
 } from './About.styles';
-import type { AboutProps } from './types';
 
-const ABOUT_IMAGE_SRC =
-  'https://images.unsplash.com/photo-1660380306537-faff29332a36?q=80&w=3132&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D';
-
-export const About = ({}: AboutProps) => {
+export const About = () => {
   return (
     <AboutWrapper>
-      <AboutImage src={ABOUT_IMAGE_SRC} alt='About gradient background' />
-      <AboutTitleWrapper>
+      <AboutContainer>
         <AboutTitle>About</AboutTitle>
-      </AboutTitleWrapper>
+        <AboutContent>
+          <AboutParagraph>
+            Hi 👋 I'm a frontend developer based in the UK, passionate about
+            creating beautiful and performant web experiences.
+          </AboutParagraph>
+          <AboutParagraph>
+            I enjoy building things that work well and look good, always
+            learning and improving along the way.
+          </AboutParagraph>
+          <AboutParagraph>
+            I try to keep things simple and focus on what matters most - making
+            things that people actually want to use.
+          </AboutParagraph>
+        </AboutContent>
+      </AboutContainer>
     </AboutWrapper>
   );
 };
